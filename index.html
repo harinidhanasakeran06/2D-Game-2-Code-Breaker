@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,8 +27,9 @@
       </div>
 
       <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="960" height="540" aria-label="Code Breaker game area"></canvas>
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
         <div id="toast" class="toast" aria-live="polite"></div>
+
         <section id="startScreen" class="screen-card">
           <p class="screen-kicker">INTRUSION TRAINING // G0454</p>
           <h2>Break the code.<br><em>Unlock the system.</em></h2>
@@ -36,35 +38,46 @@
             <span><b>WASD / ↑↓←→</b> Move</span>
             <span><b>E</b> Interact</span>
           </div>
-          <button id="startButton" class="primary-button" type="button">START MISSION</button>
+          <button id="startButton" class="primary-button">START MISSION</button>
         </section>
+
         <section id="puzzlePanel" class="puzzle-panel hidden">
-          <div class="panel-top"><span id="puzzleNode">NODE 01</span><button id="closePuzzle" type="button" aria-label="Close puzzle">×</button></div>
+          <div class="panel-top">
+            <span id="puzzleNode">NODE 01</span>
+            <button id="closePuzzle" type="button">×</button>
+          </div>
           <p class="screen-kicker">LOGIC FRAGMENT DETECTED</p>
           <h2 id="puzzleTitle">Complete the sequence</h2>
           <p id="puzzlePrompt" class="puzzle-prompt"></p>
           <div id="codeFragment" class="code-fragment"></div>
           <label for="answerInput">YOUR ANSWER</label>
           <div class="answer-row">
-            <input id="answerInput" type="text" autocomplete="off" placeholder="Enter answer">
-            <button id="submitAnswer" class="primary-button" type="button">SUBMIT</button>
+            <input id="answerInput" type="text" placeholder="Enter answer">
+            <button id="submitAnswer" class="primary-button">SUBMIT</button>
           </div>
-          <p id="puzzleFeedback" class="feedback" aria-live="polite"></p>
+          <p id="puzzleFeedback" class="feedback"></p>
         </section>
+
         <section id="endScreen" class="screen-card hidden">
           <p id="endKicker" class="screen-kicker">MISSION REPORT</p>
           <h2 id="endTitle">SYSTEM UNLOCKED</h2>
           <p id="endMessage"></p>
-          <button id="playAgainButton" class="primary-button" type="button">PLAY AGAIN</button>
+          <button id="playAgainButton" class="primary-button">PLAY AGAIN</button>
         </section>
       </div>
+
       <footer class="game-footer">
         <span id="statusText">Awaiting operator input…</span>
-        <span class="legend"><i class="node-dot"></i> Terminal <i class="exit-dot"></i> Exit</span>
+        <span class="legend">
+          <i class="node-dot"></i> Terminal
+          <i class="exit-dot"></i> Exit
+        </span>
       </footer>
     </section>
+
     <p class="page-note">A 2D HTML5 Canvas game prototype · No installation required</p>
   </main>
+
   <script src="game.js"></script>
 </body>
 </html>
