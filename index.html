@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G0454 — Code Breaker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">G0454 / CYBER-TECH</p>
+        <h1>CODE BREAKER</h1>
+      </div>
+      <div class="header-tag">SYSTEM ACCESS SIMULATOR</div>
+    </header>
+
+    <section class="game-shell">
+      <div class="hud">
+        <div class="hud-item"><span>LEVEL</span><strong id="levelValue">01</strong></div>
+        <div class="hud-item"><span>SCORE</span><strong id="scoreValue">0000</strong></div>
+        <div class="hud-item"><span>TIME</span><strong id="timeValue">--:--</strong></div>
+        <div class="hud-item progress-item"><span>SECURITY NODES</span><strong id="nodesValue">0 / 3</strong></div>
+        <button id="restartButton" class="restart-button" type="button">↻ RESTART</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Code Breaker game area"></canvas>
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <section id="startScreen" class="screen-card">
+          <p class="screen-kicker">INTRUSION TRAINING // G0454</p>
+          <h2>Break the code.<br><em>Unlock the system.</em></h2>
+          <p>Explore the room, locate security terminals and solve their logic fragments. Complete both levels to gain system access.</p>
+          <div class="key-guide">
+            <span><b>WASD / ↑↓←→</b> Move</span>
+            <span><b>E</b> Interact</span>
+          </div>
+          <button id="startButton" class="primary-button" type="button">START MISSION</button>
+        </section>
+        <section id="puzzlePanel" class="puzzle-panel hidden">
+          <div class="panel-top"><span id="puzzleNode">NODE 01</span><button id="closePuzzle" type="button" aria-label="Close puzzle">×</button></div>
+          <p class="screen-kicker">LOGIC FRAGMENT DETECTED</p>
+          <h2 id="puzzleTitle">Complete the sequence</h2>
+          <p id="puzzlePrompt" class="puzzle-prompt"></p>
+          <div id="codeFragment" class="code-fragment"></div>
+          <label for="answerInput">YOUR ANSWER</label>
+          <div class="answer-row">
+            <input id="answerInput" type="text" autocomplete="off" placeholder="Enter answer">
+            <button id="submitAnswer" class="primary-button" type="button">SUBMIT</button>
+          </div>
+          <p id="puzzleFeedback" class="feedback" aria-live="polite"></p>
+        </section>
+        <section id="endScreen" class="screen-card hidden">
+          <p id="endKicker" class="screen-kicker">MISSION REPORT</p>
+          <h2 id="endTitle">SYSTEM UNLOCKED</h2>
+          <p id="endMessage"></p>
+          <button id="playAgainButton" class="primary-button" type="button">PLAY AGAIN</button>
+        </section>
+      </div>
+      <footer class="game-footer">
+        <span id="statusText">Awaiting operator input…</span>
+        <span class="legend"><i class="node-dot"></i> Terminal <i class="exit-dot"></i> Exit</span>
+      </footer>
+    </section>
+    <p class="page-note">A 2D HTML5 Canvas game prototype · No installation required</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
