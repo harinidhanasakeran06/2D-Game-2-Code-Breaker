@@ -1,0 +1,383 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #080d16;
+  --panel: #111c2b;
+  --line: #263b50;
+  --cyan: #52e5e0;
+  --muted: #8ca2b8;
+  --white: #eaf5ff;
+  --orange: #ffbd69;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #14283b 0%, var(--bg) 58%);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+.app {
+  width: min(1120px, 100%);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.eyebrow,
+.screen-kicker {
+  color: var(--cyan);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: .19em;
+  margin: 0 0 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 38px);
+  letter-spacing: .13em;
+}
+
+.header-tag {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  color: var(--muted);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .12em;
+}
+
+.game-shell {
+  background: #0d1724;
+  border: 1px solid #26394d;
+  border-radius: 13px;
+  padding: 12px;
+  box-shadow: 0 24px 80px #0008;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 12px;
+}
+
+.hud-item {
+  min-width: 90px;
+  border-right: 1px solid var(--line);
+  padding: 0 16px 0 8px;
+}
+
+.hud-item span {
+  display: block;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  margin-bottom: 3px;
+}
+
+.hud-item strong {
+  font: 500 19px 'DM Mono', monospace;
+  color: var(--cyan);
+}
+
+.progress-item {
+  flex: 1;
+  border: 0;
+}
+
+.restart-button {
+  background: transparent;
+  color: var(--orange);
+  border: 1px solid #715637;
+  border-radius: 5px;
+  padding: 9px 13px;
+  font: 11px 'DM Mono', monospace;
+  cursor: pointer;
+}
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #26394d;
+  border-radius: 7px;
+  background: #0a1420;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.screen-card,
+.puzzle-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(22px, 6vw, 65px);
+  background: linear-gradient(
+    100deg,
+    #08111ff2,
+    #08111fdc 72%,
+    #08111f88
+  );
+}
+
+.screen-card h2,
+.puzzle-panel h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.08;
+  margin: 8px 0 13px;
+}
+
+.screen-card h2 em {
+  color: var(--cyan);
+  font-style: normal;
+}
+
+.screen-card p:not(.screen-kicker) {
+  color: #b2c4d5;
+  max-width: 490px;
+  line-height: 1.65;
+}
+
+.key-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font: 12px 'DM Mono', monospace;
+}
+
+.key-guide b {
+  color: var(--white);
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 4px;
+  padding: 13px 20px;
+  background: var(--cyan);
+  color: #062126;
+  font: 700 12px 'DM Mono', monospace;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.puzzle-panel {
+  inset: 7% 12%;
+  padding: 24px clamp(18px, 4vw, 42px);
+  background: #0d1a29f7;
+  border: 1px solid #426071;
+  border-radius: 8px;
+  box-shadow: 0 15px 55px #000a;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--cyan);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .13em;
+}
+
+.panel-top button {
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.puzzle-panel h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 6px 0;
+}
+
+.puzzle-prompt {
+  color: #b4c6d7;
+  margin: 5px 0 13px;
+  line-height: 1.5;
+}
+
+.code-fragment {
+  width: 100%;
+  background: #07101a;
+  border: 1px solid #203a4c;
+  border-left: 3px solid var(--cyan);
+  color: #a5f3e9;
+  padding: 12px 15px;
+  white-space: pre-wrap;
+  font: 13px/1.7 'DM Mono', monospace;
+  margin-bottom: 15px;
+}
+
+.puzzle-panel label {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .14em;
+  margin-bottom: 7px;
+}
+
+.answer-row {
+  display: flex;
+  width: 100%;
+  gap: 9px;
+}
+
+.answer-row input {
+  flex: 1;
+  min-width: 0;
+  background: #07101a;
+  border: 1px solid #36536a;
+  border-radius: 4px;
+  padding: 12px;
+  color: white;
+  font: 14px 'DM Mono', monospace;
+  outline: none;
+}
+
+.answer-row input:focus {
+  border-color: var(--cyan);
+}
+
+.feedback {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: var(--orange);
+  font: 12px 'DM Mono', monospace;
+}
+
+.toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 13px;
+  background: #07101aeb;
+  border: 1px solid #315165;
+  border-radius: 4px;
+  color: var(--cyan);
+  font: 11px 'DM Mono', monospace;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 5px 1px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.node-dot,
+.exit-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  margin-left: 7px;
+}
+
+.exit-dot {
+  background: var(--orange);
+}
+
+.page-note {
+  color: #647b90;
+  text-align: center;
+  font: 10px 'DM Mono', monospace;
+  margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .game-shell {
+    padding: 7px;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .hud {
+    gap: 4px;
+  }
+
+  .hud-item {
+    min-width: 55px;
+    padding: 0 7px;
+  }
+
+  .hud-item strong {
+    font-size: 15px;
+  }
+
+  .hud-item span {
+    font-size: 8px;
+  }
+
+  .restart-button {
+    padding: 7px;
+    font-size: 9px;
+  }
+
+  .puzzle-panel {
+    inset: 3%;
+    padding: 16px;
+  }
+
+  .answer-row {
+    flex-direction: column;
+  }
+
+  .game-footer {
+    font-size: 9px;
+  }
+}
