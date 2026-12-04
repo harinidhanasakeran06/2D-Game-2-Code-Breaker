@@ -19,9 +19,12 @@
 
 body {
     margin: 0;
-    background: radial-gradient(circle at 15% 0%, #17345a, transparent 38%), var(--bg);
+    min-height: 100vh;
     color: var(--text);
-    font-family: Rajdhani, sans-serif;
+    background:
+        radial-gradient(circle at 15% 0%, #17345a, transparent 38%),
+        var(--bg);
+    font-family: Rajdhani, Arial, sans-serif;
 }
 
 .app {
@@ -39,13 +42,13 @@ header {
 
 .eyebrow {
     color: var(--cyan);
-    font: 600 11px Orbitron;
+    font: 600 11px Orbitron, sans-serif;
     letter-spacing: 2px;
     margin: 0 0 7px;
 }
 
 h1, h2, h3 {
-    font-family: Orbitron;
+    font-family: Orbitron, Arial, sans-serif;
 }
 
 h1 {
@@ -76,7 +79,7 @@ h1 span {
 .hud strong {
     display: block;
     color: white;
-    font: 700 20px Orbitron;
+    font: 700 20px Orbitron, sans-serif;
     margin-top: 5px;
 }
 
@@ -107,7 +110,8 @@ aside {
     gap: 11px;
 }
 
-aside section, .puzzle {
+aside section,
+.puzzle {
     background: linear-gradient(145deg, #13223a, #0c1628);
     border: 1px solid var(--line);
     border-radius: 11px;
@@ -139,6 +143,7 @@ aside p {
     height: 100%;
     width: 0;
     background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transition: width .2s;
 }
 
 #progressText {
@@ -164,6 +169,7 @@ ul {
     place-items: center;
     background: #050b16df;
     padding: 18px;
+    z-index: 2;
 }
 
 .overlay-card {
@@ -190,13 +196,19 @@ button {
     padding: 12px 19px;
     background: linear-gradient(100deg, #2879ed, #24c9c7);
     color: #04101c;
-    font: 800 12px Orbitron;
+    font: 800 12px Orbitron, sans-serif;
     letter-spacing: 1px;
     cursor: pointer;
 }
 
 button:hover {
     filter: brightness(1.13);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
 }
 
 .hidden {
@@ -248,7 +260,7 @@ button:hover {
     border-radius: 7px;
     padding: 12px;
     color: white;
-    font: 600 16px Rajdhani;
+    font: 600 16px Rajdhani, Arial, sans-serif;
 }
 
 #feedbackText {
@@ -259,7 +271,7 @@ button:hover {
 footer {
     padding: 17px 4px;
     color: #7188a8;
-    font: 10px Orbitron;
+    font: 10px Orbitron, sans-serif;
     letter-spacing: 1px;
 }
 
@@ -267,7 +279,7 @@ footer span {
     float: right;
 }
 
-@media(max-width: 850px) {
+@media (max-width: 850px) {
     .layout {
         grid-template-columns: 1fr;
     }
@@ -291,7 +303,7 @@ footer span {
     }
 }
 
-@media(max-width: 520px) {
+@media (max-width: 520px) {
     aside {
         grid-template-columns: 1fr;
     }
