@@ -1,3 +1,13 @@
 
-node_modules/
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
