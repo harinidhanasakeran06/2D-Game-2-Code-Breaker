@@ -2,82 +2,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>G0454 — Code Breaker</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G0454: Code Breaker</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">G0454 / CYBER-TECH</p>
-        <h1>CODE BREAKER</h1>
-      </div>
-      <div class="header-tag">SYSTEM ACCESS SIMULATOR</div>
+<main class="app">
+
+    <header>
+        <div>
+            <p class="eyebrow">CYBER SECURITY TRAINING SIMULATOR</p>
+            <h1>CODE <span>BREAKER</span></h1>
+        </div>
+
+        <div class="hud">
+            <div>LEVEL<strong id="levelValue">1</strong></div>
+            <div>SCORE<strong id="scoreValue">0</strong></div>
+            <div>TIME<strong id="timeValue">--:--</strong></div>
+        </div>
     </header>
 
-    <section class="game-shell">
-      <div class="hud">
-        <div class="hud-item"><span>LEVEL</span><strong id="levelValue">01</strong></div>
-        <div class="hud-item"><span>SCORE</span><strong id="scoreValue">0000</strong></div>
-        <div class="hud-item"><span>TIME</span><strong id="timeValue">--:--</strong></div>
-        <div class="hud-item progress-item"><span>SECURITY NODES</span><strong id="nodesValue">0 / 3</strong></div>
-        <button id="restartButton" class="restart-button" type="button">↻ RESTART</button>
-      </div>
+    <section class="layout">
+        <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
 
-      <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="960" height="540"></canvas>
-        <div id="toast" class="toast" aria-live="polite"></div>
+            <div id="startOverlay" class="overlay">
+                <div class="overlay-card">
+                    <p class="eyebrow">SYSTEM READY</p>
+                    <h2>Enter the Network</h2>
+                    <p>Explore the room, solve logic puzzles and unlock the exit.</p>
+                    <button id="startButton">START GAME</button>
+                </div>
+            </div>
 
-        <section id="startScreen" class="screen-card">
-          <p class="screen-kicker">INTRUSION TRAINING // G0454</p>
-          <h2>Break the code.<br><em>Unlock the system.</em></h2>
-          <p>Explore the room, locate security terminals and solve their logic fragments. Complete both levels to gain system access.</p>
-          <div class="key-guide">
-            <span><b>WASD / ↑↓←→</b> Move</span>
-            <span><b>E</b> Interact</span>
-          </div>
-          <button id="startButton" class="primary-button">START MISSION</button>
-        </section>
+            <div id="endOverlay" class="overlay hidden">
+                <div class="overlay-card">
+                    <p id="endEyebrow" class="eyebrow">MISSION COMPLETE</p>
+                    <h2 id="endTitle">System Unlocked</h2>
+                    <p id="endMessage"></p>
+                    <button id="restartButton">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
 
-        <section id="puzzlePanel" class="puzzle-panel hidden">
-          <div class="panel-top">
-            <span id="puzzleNode">NODE 01</span>
-            <button id="closePuzzle" type="button">×</button>
-          </div>
-          <p class="screen-kicker">LOGIC FRAGMENT DETECTED</p>
-          <h2 id="puzzleTitle">Complete the sequence</h2>
-          <p id="puzzlePrompt" class="puzzle-prompt"></p>
-          <div id="codeFragment" class="code-fragment"></div>
-          <label for="answerInput">YOUR ANSWER</label>
-          <div class="answer-row">
-            <input id="answerInput" type="text" placeholder="Enter answer">
-            <button id="submitAnswer" class="primary-button">SUBMIT</button>
-          </div>
-          <p id="puzzleFeedback" class="feedback"></p>
-        </section>
+        <aside>
+            <section>
+                <h3>MISSION OBJECTIVE</h3>
+                <p id="objectiveText">Unlock all terminals.</p>
+            </section>
 
-        <section id="endScreen" class="screen-card hidden">
-          <p id="endKicker" class="screen-kicker">MISSION REPORT</p>
-          <h2 id="endTitle">SYSTEM UNLOCKED</h2>
-          <p id="endMessage"></p>
-          <button id="playAgainButton" class="primary-button">PLAY AGAIN</button>
-        </section>
-      </div>
+            <section>
+                <h3>CONTROLS</h3>
+                <p>W A S D / Arrow keys — Move</p>
+                <p>E — Interact</p>
+                <p>ENTER — Submit</p>
+            </section>
 
-      <footer class="game-footer">
-        <span id="statusText">Awaiting operator input…</span>
-        <span class="legend">
-          <i class="node-dot"></i> Terminal
-          <i class="exit-dot"></i> Exit
-        </span>
-      </footer>
+            <section>
+                <h3>SYSTEM STATUS</h3>
+                <p id="statusText">Awaiting player input</p>
+                <div class="track">
+                    <div id="progressBar"></div>
+                </div>
+                <p id="progressText">0 / 3 terminals unlocked</p>
+            </section>
+
+            <section>
+                <h3>MISSION LOG</h3>
+                <ul id="logList">
+                    <li>Connection established.</li>
+                </ul>
+            </section>
+        </aside>
     </section>
 
-    <p class="page-note">A 2D HTML5 Canvas game prototype · No installation required</p>
-  </main>
+    <section id="puzzlePanel" class="puzzle hidden">
+        <div class="puzzle-head">
+            <div>
+                <p class="eyebrow">ENCRYPTED TERMINAL</p>
+                <h2 id="puzzleTitle">Terminal 01</h2>
+            </div>
+            <button id="closePuzzle" class="close">×</button>
+        </div>
 
-  <script src="game.js"></script>
+        <p id="puzzleQuestion"></p>
+        <p id="puzzleHint" class="hint"></p>
+
+        <div class="answer">
+            <input id="answerInput" placeholder="Enter your answer">
+            <button id="submitAnswer">SUBMIT</button>
+        </div>
+
+        <p id="feedbackText"></p>
+    </section>
+
+    <footer>
+        G0454 • CODE BREAKER
+        <span>Think logically. Unlock the system.</span>
+    </footer>
+
+</main>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
