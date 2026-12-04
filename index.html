@@ -4,10 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>G0454: Code Breaker</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
+
 <main class="app">
 
     <header>
@@ -17,36 +21,54 @@
         </div>
 
         <div class="hud">
-            <div>LEVEL<strong id="levelValue">1</strong></div>
-            <div>SCORE<strong id="scoreValue">0</strong></div>
-            <div>TIME<strong id="timeValue">--:--</strong></div>
+            <div>
+                LEVEL
+                <strong id="levelValue">1</strong>
+            </div>
+            <div>
+                SCORE
+                <strong id="scoreValue">0</strong>
+            </div>
+            <div>
+                TIME
+                <strong id="timeValue">--:--</strong>
+            </div>
         </div>
     </header>
 
     <section class="layout">
+
         <div class="canvas-wrap">
+
             <canvas id="gameCanvas" width="960" height="540"></canvas>
 
             <div id="startOverlay" class="overlay">
                 <div class="overlay-card">
                     <p class="eyebrow">SYSTEM READY</p>
                     <h2>Enter the Network</h2>
-                    <p>Explore the room, solve logic puzzles and unlock the exit.</p>
+                    <p>
+                        Explore the room, solve logic puzzles
+                        and unlock the exit.
+                    </p>
                     <button id="startButton">START GAME</button>
                 </div>
             </div>
 
             <div id="endOverlay" class="overlay hidden">
                 <div class="overlay-card">
-                    <p id="endEyebrow" class="eyebrow">MISSION COMPLETE</p>
+                    <p id="endEyebrow" class="eyebrow">
+                        MISSION COMPLETE
+                    </p>
                     <h2 id="endTitle">System Unlocked</h2>
                     <p id="endMessage"></p>
                     <button id="restartButton">PLAY AGAIN</button>
                 </div>
             </div>
+
         </div>
 
         <aside>
+
             <section>
                 <h3>MISSION OBJECTIVE</h3>
                 <p id="objectiveText">Unlock all terminals.</p>
@@ -62,10 +84,14 @@
             <section>
                 <h3>SYSTEM STATUS</h3>
                 <p id="statusText">Awaiting player input</p>
+
                 <div class="track">
                     <div id="progressBar"></div>
                 </div>
-                <p id="progressText">0 / 3 terminals unlocked</p>
+
+                <p id="progressText">
+                    0 / 3 terminals unlocked
+                </p>
             </section>
 
             <section>
@@ -74,27 +100,42 @@
                     <li>Connection established.</li>
                 </ul>
             </section>
+
         </aside>
+
     </section>
 
     <section id="puzzlePanel" class="puzzle hidden">
+
         <div class="puzzle-head">
+
             <div>
                 <p class="eyebrow">ENCRYPTED TERMINAL</p>
                 <h2 id="puzzleTitle">Terminal 01</h2>
             </div>
+
             <button id="closePuzzle" class="close">×</button>
+
         </div>
 
         <p id="puzzleQuestion"></p>
+
         <p id="puzzleHint" class="hint"></p>
 
         <div class="answer">
-            <input id="answerInput" placeholder="Enter your answer">
+
+            <input
+                id="answerInput"
+                type="text"
+                placeholder="Enter your answer"
+                autocomplete="off">
+
             <button id="submitAnswer">SUBMIT</button>
+
         </div>
 
         <p id="feedbackText"></p>
+
     </section>
 
     <footer>
@@ -104,6 +145,8 @@
 
 </main>
 
-<script type="module" src="js/main.js"></script>
+<!-- UPDATED JAVASCRIPT MODULE PATH -->
+<script type="module" src="./js/main.js"></script>
+
 </body>
 </html>
