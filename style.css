@@ -279,6 +279,7 @@ footer span {
     float: right;
 }
 
+/* Tablet and smaller screens */
 @media (max-width: 850px) {
     .layout {
         grid-template-columns: 1fr;
@@ -303,6 +304,7 @@ footer span {
     }
 }
 
+/* Mobile screens */
 @media (max-width: 520px) {
     aside {
         grid-template-columns: 1fr;
